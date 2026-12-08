@@ -362,7 +362,9 @@ class PDFScrapeConfigFlow(ConfigFlow, domain=DOMAIN):
         """Handle config flow."""
         if user_input:
             self.pdf = PDFScrapeFile(
-                self.hass, path=Path(isfile(pathcheck(user_input[CONF_FILE])))
+                self.hass,
+                config_entry_id=None,
+                file=Path(isfile(pathcheck(user_input[CONF_FILE]))),
             )
             self.data[CONF_TYPE] = ConfType.LOCAL
             self.data[CONF_FILE] = user_input[CONF_FILE]
@@ -374,7 +376,7 @@ class PDFScrapeConfigFlow(ConfigFlow, domain=DOMAIN):
                 self.process_task = self.hass.async_create_task(
                     self.pdf.update(), "process_pdf"
                 )
-        if result := await self._async_progress():
+        if result := self._async_progress():
             return result
         flow_schema: probatio.Schema = probatio.Schema(
             {
