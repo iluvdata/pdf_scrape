@@ -70,12 +70,12 @@ class PDFDocumentSensor(CoordinatorEntity[PDFScrapeCoordinator], SensorEntity): 
         )
         match coordinator.config_entry.data[CONF_TYPE]:
             case ConfType.LOCAL:
-                device_info["model"] = config_entry.data[CONF_FILE]
+                device_info.model = config_entry.data[CONF_FILE]
             case ConfType.HTTP:
-                device_info["configuration_url"] = config_entry.data[CONF_URL]
-                device_info["model"] = config_entry.data[CONF_URL]
+                device_info.configuration_url = config_entry.data[CONF_URL]
+                device_info.model = config_entry.data[CONF_URL]
             case ConfType.UPLOAD:
-                device_info["model"] = config_entry.title
+                device_info.model = config_entry.title
         self._attr_device_info = device_info
         self._attr_has_entity_name = True
         self._attr_icon = "mdi:update"

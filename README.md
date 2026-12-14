@@ -1,12 +1,13 @@
-<picture>
+<picture style="width: 50%; height: auto">
       <source media="(prefers-color-scheme: dark)" srcset="https://github.com/iluvdata/pdf_scrape/blob/e5d3f28922f42cd0424766cb7d22c7656a406f7b/custom_components/pdf_scrape/brand/dark_logo.png">
       <source media="(prefers-color-scheme: light)" srcset="https://github.com/iluvdata/pdf_scrape/blob/e5d3f28922f42cd0424766cb7d22c7656a406f7b/custom_components/pdf_scrape/brand/logo.png">
       <img alt="PDFSCrape" src="https://github.com/iluvdata/pdf_scrape/blob/fc9c69a6df0a1eee890dd04aee880677aa7d6607/custom_components/pdf_scrape/brand/logo_web.png">
 </picture>
 
 
-![GitHub Release](https://img.shields.io/github/v/release/iluvdata/pdf_scrape)
-![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Filuvdata%2Fpdf_scrape%2Frefs%2Fheads%2Fmain%2Fcustom_components%2Fpdf_scrape%2Fmanifest.json&query=%24.version&prefix=v&label=dev-version&labelColor=orange)
+![GitHub Release](https://img.shields.io/github/v/release/iluvdata/pdf_scrape?style=for-the-badge)
+![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Filuvdata%2Fpdf_scrape%2Frefs%2Fheads%2Fmain%2Fcustom_components%2Fpdf_scrape%2Fmanifest.json&query=%24.version&prefix=v&label=dev-version&labelColor=orange&style=for-the-badge)
+![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Filuvdata%2Fpdf_scrape%2Frefs%2Fheads%2Fmain%2Fhacs.json&query=%24.homeassistant&style=for-the-badge&logo=homeassistant&label=min%20version&labelColor=white)
 
 
 A custom Home Assistant integration that scrapes text pdf files from the web, a local file, or via upload in the configuration entry process or via a service.  The integration uses combination of regex and [templates](https://www.home-assistant.io/docs/configuration/templating/) it creates sensors that are then updated using polling.
