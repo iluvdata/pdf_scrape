@@ -53,7 +53,7 @@ class PDF(BaseModel):
 class HTTPHeaders(BaseModel):
     """Class for HTTP headers (to avoid constantly fetching the entire pdf)."""
 
-    last_modified: dt.datetime
+    last_modified: dt.datetime | None
     content_length: int
 
 
@@ -293,7 +293,7 @@ class PDFScrapeHTTP(PDFScrape):
                     if "last-modified" in r.headers and "content-length" in r.headers:
                         new_headers = HTTPHeaders(
                             last_modified=convert_header_date(
-                                r.headers["last-modified"]
+                                r.headers.get("last-modified")
                             ),
                             content_length=int(r.headers["content-length"]),
                         )
@@ -312,8 +312,8 @@ class PDFScrapeHTTP(PDFScrape):
                 async for chunk in r.aiter_bytes():
                     self._stream.write(chunk)
                 self.pdf.http_headers = HTTPHeaders(
-                    last_modified=convert_header_date(r.headers["last-modified"]),
-                    content_length=int(r.headers.get("content-length")),
+                    last_modified=convert_header_date(r.headers.get("last-modified")),
+                    content_length=int(r.headers["content-length"]),
                 )
                 alt_modified: dt.datetime
                 alt_modified_source: ModifiedDateSource
@@ -328,10 +328,14 @@ class PDFScrapeHTTP(PDFScrape):
             raise HTTPError(str(err)) from err
 
 
-def convert_header_date(date_str: str) -> dt.datetime:
+def convert_header_date(date_str: str | None) -> dt.datetime | None:
     """Convert HTTP header date to datetime."""
-    return dt.datetime.strptime(date_str, "%a, %d %b %Y %H:%M:%S %Z").replace(
-        tzinfo=dt.UTC
+    return (
+        dt.datetime.strptime(date_str, "%a, %d %b %Y %H:%M:%S %Z").replace(
+            tzinfo=dt.UTC
+        )
+        if date_str is not None
+        else None
     )
 
 
